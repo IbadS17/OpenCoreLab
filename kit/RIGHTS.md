@@ -1,4 +1,4 @@
-# Distribution review · v1.1
+# Distribution review · v1.1 and v1.2
 
 This kit distributes a template and a local builder. A public GitHub release alone does not establish permission to mirror a binary. See [GitHub’s licensing guidance](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository). This inventory reports the evidence used for packaging. It is not legal advice.
 

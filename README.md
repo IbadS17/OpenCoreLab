@@ -1,8 +1,10 @@
 # OpenCoreLab · HP Victus 15-fa0353tx
 
-[Website & setup guide](https://ibads17.github.io/OpenCoreLab/) · [Download the EFI builder](https://github.com/IbadS17/OpenCoreLab/releases/download/v1.1/OpenCoreLab-Victus-1.1.zip) · [SHA-256](https://github.com/IbadS17/OpenCoreLab/releases/download/v1.1/OpenCoreLab-Victus-1.1.zip.sha256) · [Component inventory](kit/COMPONENTS.md)
+[Website & setup guide](https://ibads17.github.io/OpenCoreLab/) · [Download the Mac app](https://github.com/IbadS17/OpenCoreLab/releases/download/v1.2/OpenCoreLab-Victus-1.2.zip) · [SHA-256](https://github.com/IbadS17/OpenCoreLab/releases/download/v1.2/OpenCoreLab-Victus-1.2.zip.sha256) · [Component inventory](kit/COMPONENTS.md)
 
-**Use the builder, not the template folder.** Extract the ZIP and follow [the setup guide](kit/README.md). The builder verifies upstream files and writes a new Victus-Tahoe/EFI for Darwin 25.6–25.x. Set your own identity and test on a spare USB. The reference reduces SIP and disables SecureBootModel. Never publish a personalized configuration.
+**Unzip and double-click OpenCoreLab.app on macOS 12 or newer.** Click Build EFI, then Show in Finder. For the reference audio setup select SimpleHDA only if authorized. Downloads contains the new Victus-Tahoe folder. Set your own identity, validate and test on a spare USB. The reference reduces SIP and disables SecureBootModel. Never publish a personalized configuration.
+
+No Terminal or Python is required to build on Mac. This community build is ad-hoc signed without Apple notarization, so macOS may block launch. [Apple security guidance](https://support.apple.com/en-us/102445) · [Full setup](kit/README.md) · [Python alternative](https://github.com/IbadS17/OpenCoreLab/releases/download/v1.1/OpenCoreLab-Victus-1.1.zip) · [App source](mac/)
 
 [Visit and download counts](https://ibads17.github.io/OpenCoreLab/#stats) · [Redistribution review](kit/RIGHTS.md)
 

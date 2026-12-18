@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleName</key><string>OpenCoreLab</string>
+<key>CFBundleDisplayName</key><string>OpenCoreLab</string>
+<key>CFBundleExecutable</key><string>OpenCoreLab</string>
+<key>CFBundleIconFile</key><string>Logo.icns</string>
+<key>CFBundleIdentifier</key><string>io.github.ibads17.opencorelab</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleShortVersionString</key><string>1.2</string>
+<key>CFBundleVersion</key><string>120</string>
+<key>LSMinimumSystemVersion</key><string>12.0</string>
+<key>NSHighResolutionCapable</key><true/>
+<key>NSDownloadsFolderUsageDescription</key><string>Save a new Victus-Tahoe folder with your verified EFI.</string>
+</dict></plist>

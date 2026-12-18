@@ -1,0 +1,17 @@
+OpenCoreLab 1.2 for macOS 12 and newer • HP Victus 15-fa0353tx • Tahoe 26.7.3
+
+1. Double-click OpenCoreLab.app. It is ad-hoc signed and not notarized by Apple.
+   macOS may block it. Only run software you trust. Keep system protections enabled.
+2. To match the reference audio setup, review RIGHTS.md and select SimpleHDA
+   only if authorized. Leave unchecked to skip this driver. Click Build EFI.
+3. When the internet downloads and checks finish, click Show in Finder.
+   Each build gets a new Victus-Tahoe folder in Downloads.
+4. Set your own SystemSerialNumber, MLB, SystemUUID and ROM for MacBookPro16,2
+   in EFI/OC/config.plist. Keep the personalized file private.
+5. Validate with OpenCore 1.0.8 ocvalidate. Back up your EFI and test on a spare USB.
+
+The app stages files only. No system graphics package is installed. The reference used
+WhateverXe Graphics 0.4.6. Review the reduced SIP, disabled SecureBootModel and
+AMFI trust changes before use. Other Victus variants may require different tables.
+Apple's license restricts macOS installation to Apple-branded hardware.
+https://github.com/IbadS17/OpenCoreLab/blob/v1.2/kit/README.md
