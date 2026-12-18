@@ -1,0 +1,5 @@
+.DS_Store
+._*
+*.img
+.env*
+__pycache__/

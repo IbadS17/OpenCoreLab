@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HP Victus 15-fa0353tx OpenCore EFI guide • macOS Tahoe | OpenCoreLab</title>
+<meta name="description" content="An OpenCore 1.0.8 configuration template for the HP Victus 15-fa0353tx and i7-12650H, with macOS Tahoe display brightness, AirPlay and USB mapping notes.">
+<link rel="stylesheet" href="style.css"><link rel="icon" href="mark.svg"></head>
+<body><header><nav><a class="brand" href="./"><img src="mark.svg" width="35" height="35" alt="">OpenCoreLab</a>
+<a href="#hardware">Compatibility</a><a href="#guide">Setup guide</a><a class="github" href="https://github.com/IbadS17/OpenCoreLab">GitHub ↗</a></nav></header>
+<main><section class="hero"><div><div class="tag"><i></i> DEVICE PROFILE &nbsp; / &nbsp; 001</div>
+<h1>HP Victus 15<span>fa0353tx</span></h1>
+<p>OpenCore for macOS Tahoe on the Intel Core i7-12650H. Explore the panel brightness fix, custom graphics driver and USB map from one working laptop.</p>
+<div class="buttons"><a class="button" download href="OpenCoreLab-Victus-1.0.zip"><svg width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download EFI kit</a>
+<a href="#guide">Setup guide ↓</a></div>
+<small>v1.0 · ZIP · Configuration template · Requires assembly</small></div>
+<figure><img src="victus.svg" alt="Illustration of a Victus laptop with a turquoise mountain landscape at sunset"><figcaption>FIG 01 &nbsp; / &nbsp; VICTUS 15 <span>INTEL · ALDER LAKE</span></figcaption></figure></section>
+<div class="specs"><div>Processor<b>Core i7-12650H</b></div><div>Graphics<b>Intel UHD · 46A3</b></div><div>System<b>macOS Tahoe 26.7.3</b></div><div>Bootloader<b>OpenCore 1.0.8</b></div></div>
+<section id="hardware"><div class="tag">01 &nbsp; / &nbsp; FIELD NOTES</div><h2>What works on this build</h2>
+<p>Results from the original machine. Other Victus 15 variants can have different panels, wireless cards and firmware.</p>
+<article><b>Display brightness</b><em>Confirmed</em><span>Native slider with PNLF under PC00.GFX0. The keyboard driver loads, but the physical keys still need confirmation.</span></article>
+<article><b>AirPlay video</b><em>Confirmed</em><span>Playback worked with the custom WhateverXe 0.8.7 build and Graphics 0.4.6 using software decoding.</span></article>
+<article><b>Bluetooth audio</b><em>Confirmed</em><span>Headset pairing worked. This does not establish support for all Continuity features.</span></article>
+<article><b>iPhone Mirroring</b><em class="off">Unavailable</em><span>Apple’s interactive Mirroring app could not connect on this build. AirPlay is a separate feature.</span></article>
+<article><b>Discrete graphics</b><em class="off">Disabled</em><span>The configuration uses Intel integrated graphics. Check the ACPI path before disabling a GPU.</span></article></section>
+<section id="guide"><div class="tag">02 &nbsp; / &nbsp; QUICK START</div><h2>Build your own test USB</h2>
+<aside><strong>Before you start</strong><br>This download is a partial EFI. It omits the bootloader and most third-party drivers. The reference settings reduce SIP protections and disable SecureBootModel. Review the changes before use. Keep a working recovery drive and a separate backup.</aside>
+<details open><summary>01 &nbsp; Check the hardware</summary><p>Match the full model, CPU and GPU device ID. Inspect your ACPI paths and USB ports. Read the <a href="https://github.com/IbadS17/OpenCoreLab/blob/main/kit/README.md">component list and assembly notes</a> before copying files.</p></details>
+<details><summary>02 &nbsp; Assemble the EFI</summary><p>Start from <a href="https://github.com/acidanthera/OpenCorePkg/releases/tag/1.0.8">OpenCore 1.0.8 X64</a> on a spare USB. Add the drivers, ACPI tables and kexts for your hardware. Review the supplied config against your files. The included graphics build targets Darwin 25.6 and later in the 25.x series.</p></details>
+<details><summary>03 &nbsp; Create a unique identity</summary><p>Use <a href="https://dortania.github.io/OpenCore-Install-Guide/extras/smbios-support.html">Dortania’s SMBIOS guidance</a> for MacBookPro16,2. Set your own MLB, serial, SystemUUID and ROM under PlatformInfo → Generic. Keep the completed file private.</p></details>
+<details><summary>04 &nbsp; Validate and test</summary><p>Run the matching ocvalidate tool, then test with the external USB via the HP F9 menu. Verify brightness, playback, input, Wi-Fi, sleep and restart. If boot fails, remove the test drive and use your known-good EFI.</p></details>
+<p class="end"><a href="OpenCoreLab-Victus-1.0.zip.sha256">SHA-256 checksum</a> &nbsp; · &nbsp; <a href="https://github.com/IbadS17/OpenCoreLab/issues">Report a result ↗</a></p></section>
+<footer><b>OpenCoreLab</b><p>Independent community project. No affiliation with Apple, HP or Acidanthera. Apple’s <a href="https://www.apple.com/legal/sla/docs/macOSTahoe.pdf">macOS license</a> limits installation to Apple-branded hardware. No macOS installer is provided.</p></footer></main></body></html>
