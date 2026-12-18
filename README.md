@@ -1,8 +1,10 @@
 # OpenCoreLab · HP Victus 15-fa0353tx
 
-[Website & setup guide](https://ibads17.github.io/OpenCoreLab/) · [Download the configuration kit](https://github.com/IbadS17/OpenCoreLab/raw/main/docs/OpenCoreLab-Victus-1.0.zip) · [SHA-256](docs/OpenCoreLab-Victus-1.0.zip.sha256) · [Component inventory](kit/COMPONENTS.md)
+[Website & setup guide](https://ibads17.github.io/OpenCoreLab/) · [Download the EFI builder](https://github.com/IbadS17/OpenCoreLab/releases/download/v1.1/OpenCoreLab-Victus-1.1.zip) · [SHA-256](https://github.com/IbadS17/OpenCoreLab/releases/download/v1.1/OpenCoreLab-Victus-1.1.zip.sha256) · [Component inventory](kit/COMPONENTS.md)
 
-**This kit is incomplete by design.** Read the [assembly instructions](kit/README.md) before use. Start on a spare USB. You need your own hardware-specific tables, bootloader, dependencies and unique SMBIOS identity. The reference reduces SIP and disables SecureBootModel. Do not publish an individualized config.
+**Use the builder, not the template folder.** Extract the ZIP and follow [the setup guide](kit/README.md). The builder verifies upstream files and writes a new Victus-Tahoe/EFI for Darwin 25.6–25.x. Set your own identity and test on a spare USB. The reference reduces SIP and disables SecureBootModel. Never publish a personalized configuration.
+
+[Visit and download counts](https://ibads17.github.io/OpenCoreLab/#stats) · [Redistribution review](kit/RIGHTS.md)
 
 | Hardware | Reference result |
 |---|---|

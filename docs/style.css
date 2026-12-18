@@ -2,3 +2,5 @@
 @media(max-width:850px){.hero{grid-template-columns:1fr;gap:35px;padding:45px 0}figure{max-width:600px}.specs{grid-template-columns:1fr 1fr;gap:20px}.specs div{padding:0;border:0}.specs b{font-size:15px}article{grid-template-columns:1fr auto;gap:10px}article span{grid-column:1/-1}nav{gap:15px;flex-wrap:wrap;padding:14px 0}.brand{font-size:19px}nav a:nth-child(2){display:none}.buttons{gap:15px;font-size:14px}.button{padding:14px}.hero p{font-size:16px}h1{font-size:clamp(46px,12vw,74px)}}
 @media(max-width:500px){nav a:nth-child(3){display:none}figcaption{font-size:8px}.buttons{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(228px,1fr));gap:16px;margin:26px 0 15px}.metrics>div{background:#edf4ef;border:1px solid #d9e6dd;padding:20px;border-radius:14px}.metrics strong{font-size:20px;display:block;margin:0 0 6px}.metrics img{height:22px;display:block}code{overflow-wrap:anywhere;background:#e4eeea;padding:2px 5px;border-radius:4px;font-size:.92em}#stats p{font-size:14px}
+@media(max-width:590px){nav a[href="#guide"]{display:none}nav{gap:10px}.github{padding:6px 9px}}

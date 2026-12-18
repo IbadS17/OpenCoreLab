@@ -1,15 +1,25 @@
-# HP Victus 15-fa0353tx • v1.0
+# Victus 15-fa0353tx · OpenCoreLab 1.1
 
-This is a configuration kit for experienced builders. It cannot boot on its own. No macOS files, completed machine identity or general-purpose installer are supplied. The original hardware ran Tahoe 26.7.3, Core i7-12650H and Intel UHD 46A3. Only that machine was tested. The public template itself has been checked with ocvalidate 1.0.8 but has not been booted.
+Build a private test EFI for the i7-12650H, Intel UHD 46A3 and Tahoe 26.7.3 (Darwin 25.6–25.x). This is a single-machine reference. Verify your ACPI paths, USB ports, panel and firmware. The supplied EFI subfolder alone cannot boot.
 
-## Files and assembly
+## Build
 
-1. Back up your existing EFI and create a separate test USB. Start from the X64 EFI in [OpenCore 1.0.8](https://github.com/acidanthera/OpenCorePkg/releases/tag/1.0.8). Review the [OpenCore installation guide](https://dortania.github.io/OpenCore-Install-Guide/). Obtain the matching drivers, tools, [OpenCanopy resources](https://github.com/acidanthera/OcBinaryData) if needed, and the dependencies in [Components](COMPONENTS.md). Merge individual files into a staging folder. Never replace your boot EFI with this partial directory.
-2. Prepare your own [ACPI tables](https://dortania.github.io/Getting-Started-With-ACPI/) for the enabled entries in config.plist. Check EC, USBX, GPI0, PLUG-ALT, RTCAWAC and the discrete GPU path against your firmware. The included SSDT-PNLF uses UID 19 at `_SB.PC00.GFX0`. Its DSL source is provided. Use only one PNLF table. Verify the UTBMap on your actual ports and regenerate it if necessary.
-3. The modified WhateverXe-Tahoe 0.8.7 build used software decoding to address AirPlay artifacts. Its kernel range is 25.6.0–25.99.99. See [upstream](https://github.com/b00t0x/WhateverXe) and the included BSD license. The reference used [Graphics 0.4.6](https://github.com/b00t0x/WhateverXe-Graphics/releases), a separate system package. Check compatibility before updating either component.
-4. Review every enabled entry and its kernel range. Supply the referenced files or remove inapplicable entries for your target. Check load order, especially Lilu before plugins. The reference uses reduced SIP (03080000), SecureBootModel Disabled, AMFI-related extensions, debug arguments and Vault Optional. Understand the security impact before proceeding.
-5. Under PlatformInfo → Generic generate your own SystemSerialNumber, MLB, SystemUUID and six-byte ROM for MacBookPro16,2. See [SMBIOS guidance](https://dortania.github.io/OpenCore-Install-Guide/extras/smbios-support.html). Never publish the populated file or include it in issues.
-6. Run `python3 check.py /path/to/EFI` and OpenCore 1.0.8's `ocvalidate /path/to/EFI/OC/config.plist`. The first lists missing enabled paths, including version-gated entries, without printing identifiers. The second checks schema. Neither guarantees a successful boot. reference.sha256 lists the sanitized local reference tree for comparison, including dependencies omitted from the ZIP. Expect different hashes after customization.
-7. Test via F9 on the spare USB. Check display, audio, USB ports, wireless, sleep and reboot. Recover by removing the test USB and booting your known-good drive.
+1. Extract the entire release ZIP into a new, writable folder. Open a terminal there. Install Python 3.9+ and curl if missing. You need internet access and no administrator privileges. On Windows replace `python3` with `py`.
+2. Choose **one** command. Both get the selected components directly from upstream, verify SHA-256 and create **Victus-Tahoe/EFI**. No drive is modified. For a second build, move your existing output first.
 
-Each third-party component retains its own license. This project is independent of HP, Apple and OpenCore. [Apple’s license](https://www.apple.com/legal/sla/docs/macOSTahoe.pdf) limits macOS installation to Apple-branded hardware.
+| Choice | Command |
+|---|---|
+| Without SimpleHDA | `python3 build.py` |
+| Reference setup including audio, only if authorized under the [applicable terms](https://github.com/laobamac/SimpleHDA/blob/v1.0.3/NOTICE.md) | `python3 build.py --with-audio` |
+
+3. Edit **Victus-Tahoe/EFI/OC/config.plist** using a plist editor. Under PlatformInfo → Generic set your own **SystemSerialNumber, MLB, SystemUUID and six-byte ROM** for MacBookPro16,2. [SMBIOS guidance](https://dortania.github.io/OpenCore-Install-Guide/extras/smbios-support.html). Keep this file private.
+4. Run `python3 check.py Victus-Tahoe/EFI` and use [OpenCore 1.0.8](https://github.com/acidanthera/OpenCorePkg/releases/tag/1.0.8) ocvalidate on the generated config. The checker detects missing paths and blank identity fields. Neither test guarantees bootability.
+5. Back up the working EFI. Test the generated EFI on a spare USB via HP F9, with the known-good boot drive available. Check brightness, video, touchpad, networking, sleep and restart. If boot fails, remove the USB and use the original drive.
+
+## Important differences
+
+- The builder excludes disabled entries and drivers targeting earlier kernels. The reference graphics stack used modified WhateverXe-Tahoe 0.8.7 with [WhateverXe Graphics 0.4.6](https://github.com/b00t0x/WhateverXe-Graphics/releases), a separate system package. An EFI alone cannot install it.
+- The graphics changes address AirPlay decoding. The PNLF table uses UID 19 at _SB.PC00.GFX0. GPU shutdown targets _SB.PC00.PEG1. Verify these against your firmware first.
+- The configuration reduces SIP (03080000), disables SecureBootModel, sets Vault Optional and uses AMFI-related extensions and debug arguments. Review the trust and security implications before use.
+- [Distribution review](RIGHTS.md) · [Versions](COMPONENTS.md) · [Upstream hashes](sources.json). reference.sha256 covers the original sanitized comparison tree. Expect differences for the generated config, omitted files and regenerated table headers.
+- This kit has not been boot-tested on another laptop. Apple’s [macOS license](https://www.apple.com/legal/sla/docs/macOSTahoe.pdf) restricts installation to Apple-branded systems.

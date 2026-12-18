@@ -1,6 +1,6 @@
 # Reference components
 
-Versions from the private test machine. Links point to project sources for research. They do not guarantee the same build or a compatible replacement. Only the modified WhateverXe-Tahoe and generated UTBMap bundles are included. Blank ranges apply across kernels. Disabled entries can be omitted.
+Versions from the private test machine. Links point to project sources for research. They do not guarantee the same build or a compatible replacement. The ZIP contains the modified WhateverXe-Tahoe, generated UTBMap and AMFIAnchorInjector. See sources.json for exact upstream dependencies. The builder excludes disabled entries and those for older kernels. Blank ranges apply across kernels. Disabled entries can be omitted.
 
 | Bundle | Version | Darwin range | Project |
 |---|---|---|---|
@@ -27,10 +27,10 @@ Versions from the private test machine. Links point to project sources for resea
 | itlwm | 2.3.0 | any – 24.99.99 | [itlwm](https://github.com/OpenIntelWireless/itlwm) |
 | AirportItlwm | 2.4.0 | Disabled | [itlwm](https://github.com/OpenIntelWireless/itlwm) |
 | IntelBluetoothFirmware | 2.4.0 | any – 24.99.99 | [IntelBluetoothFirmware](https://github.com/OpenIntelWireless/IntelBluetoothFirmware) |
-| IntelBluetoothFirmware-Tahoe | 2.5.4 | 25.0.0 – 25.99.99 | [IntelBluetoothFirmware](https://github.com/OpenIntelWireless/IntelBluetoothFirmware) |
+| IntelBluetoothFirmware-Tahoe | 2.5.4 | 25.0.0 – 25.99.99 | [IntelBluetoothFirmware](https://github.com/lshbluesky/IntelBluetoothFirmware) |
 | IntelBTPatcher | 2.4.0 | any – 24.99.99 | [IntelBluetoothFirmware](https://github.com/OpenIntelWireless/IntelBluetoothFirmware) |
-| IntelBTPatcher-Tahoe | 2.5.4 | Disabled | [IntelBluetoothFirmware](https://github.com/OpenIntelWireless/IntelBluetoothFirmware) |
+| IntelBTPatcher-Tahoe | 2.5.4 | Disabled | [IntelBluetoothFirmware](https://github.com/lshbluesky/IntelBluetoothFirmware) |
 | BlueToolFixup | 2.7.2 | any – any | [BrcmPatchRAM](https://github.com/acidanthera/BrcmPatchRAM) |
-| BTLEAdvFixup | 0.9.13 | 25.0.0 – 25.99.99 | Source unverified • check before use |
+| BTLEAdvFixup | 0.9.13 | 25.0.0 – 25.99.99 | [ForbiddenItlwm beta 4](https://github.com/retropineaple/ForbiddenItlwm/releases/tag/v0.7.0-beta.4) |
 | ForbiddenItlwm | 0.7.0 | 25.0.0 – 25.99.99 | [ForbiddenItlwm](https://github.com/retropineaple/ForbiddenItlwm) |
 | BrightnessKeys | 1.0.3 | any – any | [BrightnessKeys](https://github.com/acidanthera/BrightnessKeys) |
